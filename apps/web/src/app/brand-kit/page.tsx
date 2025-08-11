@@ -40,7 +40,7 @@ interface BrandKit {
 }
 
 export default function BrandKitPage() {
-  const [currentKit, setCurrentKit] = useState(sampleData.client.brandKit)
+  const [currentKit, setCurrentKit] = useState('kit_001')
   const [copied, setCopied] = useState<string | null>(null)
   const [previewMode, setPreviewMode] = useState<'light' | 'dark'>('dark')
 

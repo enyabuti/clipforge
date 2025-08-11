@@ -150,7 +150,7 @@ export default function Dashboard() {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
             <div className="space-y-2">
               <div className="flex items-center gap-3">
-                <h1 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-foreground via-primary to-accent bg-clip-text text-transparent">
+                <h1 className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-foreground via-slate-blue-500 to-emerald-500 bg-clip-text text-transparent">
                   Dashboard
                 </h1>
                 <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
@@ -175,7 +175,7 @@ export default function Dashboard() {
             
             <div className="flex flex-col sm:flex-row gap-3">
               <Link href="/upload">
-                <Button size="lg" className="gap-2 bg-gradient-to-r from-primary to-accent hover:from-primary/80 hover:to-accent/80 shadow-lg">
+                <Button size="lg" className="gap-2 bg-gradient-to-r from-slate-blue-500 to-slate-blue-600 hover:from-slate-blue-600 hover:to-slate-blue-700 shadow-lg border-0">
                   <Upload className="h-5 w-5" />
                   New Project
                 </Button>
@@ -194,7 +194,7 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Clips Today */}
           <Card className="group relative overflow-hidden border-border/50 bg-gradient-to-br from-card to-card/50 hover:shadow-2xl transition-all duration-500 hover:scale-[1.02]">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-blue-500/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <CardContent className="p-6 relative">
               <div className="flex items-center justify-between mb-4">
                 <div className="p-2 rounded-xl bg-primary/10 border border-primary/20">
@@ -208,17 +208,17 @@ export default function Dashboard() {
               <div className="space-y-2">
                 <p className="text-sm font-medium text-muted-foreground">Clips Generated</p>
                 <div className="flex items-end gap-2">
-                  <p className="text-3xl font-bold text-foreground">{todayKPIs.clipsGenerated}</p>
+                  <p className="text-3xl font-bold text-foreground">{todayKPIs.clips_today}</p>
                   <p className="text-sm text-muted-foreground mb-1">today</p>
                 </div>
-                <p className="text-xs text-green-400">{(todayKPIs.clipsGenerated * 30).toLocaleString()} this month</p>
+                <p className="text-xs text-green-400">{(todayKPIs.clips_today * 30).toLocaleString()} this month</p>
               </div>
             </CardContent>
           </Card>
 
           {/* Watch Time */}
           <Card className="group relative overflow-hidden border-border/50 bg-gradient-to-br from-card to-card/50 hover:shadow-2xl transition-all duration-500 hover:scale-[1.02]">
-            <div className="absolute inset-0 bg-gradient-to-r from-accent/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <CardContent className="p-6 relative">
               <div className="flex items-center justify-between mb-4">
                 <div className="p-2 rounded-xl bg-accent/10 border border-accent/20">
@@ -232,11 +232,11 @@ export default function Dashboard() {
               <div className="space-y-2">
                 <p className="text-sm font-medium text-muted-foreground">Avg Watch Time</p>
                 <div className="flex items-end gap-2">
-                  <p className="text-3xl font-bold text-foreground">{Math.round(todayKPIs.totalWatchTime / 60)}m</p>
+                  <p className="text-3xl font-bold text-foreground">{Math.round(todayKPIs.avg_watch_time_s)}s</p>
                   <p className="text-sm text-muted-foreground mb-1">total watch</p>
                 </div>
                 <div className="w-full bg-muted/30 rounded-full h-1">
-                  <div className="bg-accent h-1 rounded-full" style={{ width: `${Math.min(100, (todayKPIs.totalWatchTime / 3600) * 100)}%` }} />
+                  <div className="bg-accent h-1 rounded-full" style={{ width: `${Math.min(100, (todayKPIs.avg_watch_time_s / 30) * 100)}%` }} />
                 </div>
               </div>
             </CardContent>
@@ -244,11 +244,11 @@ export default function Dashboard() {
 
           {/* AI Performance */}
           <Card className="group relative overflow-hidden border-border/50 bg-gradient-to-br from-card to-card/50 hover:shadow-2xl transition-all duration-500 hover:scale-[1.02]">
-            <div className="absolute inset-0 bg-gradient-to-r from-electric-violet-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-blue-500/4 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <CardContent className="p-6 relative">
               <div className="flex items-center justify-between mb-4">
-                <div className="p-2 rounded-xl bg-electric-violet-500/10 border border-electric-violet-500/20">
-                  <Brain className="h-6 w-6 text-electric-violet-500" />
+                <div className="p-2 rounded-xl bg-slate-blue-500/10 border border-slate-blue-500/20">
+                  <Brain className="h-6 w-6 text-slate-blue-500" />
                 </div>
                 <Badge variant="glow" className="gap-1">
                   <Sparkles className="h-3 w-3 animate-pulse" />
@@ -258,21 +258,21 @@ export default function Dashboard() {
               <div className="space-y-2">
                 <p className="text-sm font-medium text-muted-foreground">AI Accuracy</p>
                 <div className="flex items-end gap-2">
-                  <p className="text-3xl font-bold text-foreground">{Math.round(todayKPIs.avgAiAccuracy * 100)}%</p>
+                  <p className="text-3xl font-bold text-foreground">{Math.round(todayKPIs.on_time_sla_pct * 100)}%</p>
                   <p className="text-sm text-muted-foreground mb-1">precision</p>
                 </div>
-                <p className="text-xs text-electric-violet-400">{(todayKPIs.clipsGenerated * 8).toFixed(1)} clips/hour</p>
+                <p className="text-xs text-slate-blue-400">{(todayKPIs.clips_today * 8).toFixed(1)} clips/hour</p>
               </div>
             </CardContent>
           </Card>
 
           {/* Render Queue */}
           <Card className="group relative overflow-hidden border-border/50 bg-gradient-to-br from-card to-card/50 hover:shadow-2xl transition-all duration-500 hover:scale-[1.02]">
-            <div className="absolute inset-0 bg-gradient-to-r from-cyber-yellow-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-500/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <CardContent className="p-6 relative">
               <div className="flex items-center justify-between mb-4">
-                <div className="p-2 rounded-xl bg-cyber-yellow-500/10 border border-cyber-yellow-500/20">
-                  <Cpu className="h-6 w-6 text-cyber-yellow-500" />
+                <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20">
+                  <Cpu className="h-6 w-6 text-amber-500" />
                 </div>
                 {recentJob.progress < 100 && (
                   <Badge variant="warning" className="gap-1">
@@ -287,7 +287,7 @@ export default function Dashboard() {
                   <p className="text-3xl font-bold text-foreground">{recentJob.progress < 100 ? 1 : 0}</p>
                   <p className="text-sm text-muted-foreground mb-1">jobs</p>
                 </div>
-                <p className="text-xs text-cyber-yellow-400">~{todayKPIs.clipsGenerated * 2} min total</p>
+                <p className="text-xs text-amber-400">~{todayKPIs.clips_today * 2} min total</p>
               </div>
             </CardContent>
           </Card>
@@ -441,8 +441,8 @@ export default function Dashboard() {
                   </Button>
                 </Link>
                 
-                <Button variant="ghost" size="lg" className="w-full justify-start gap-3 h-14 hover:bg-electric-violet-500/5 hover:border-electric-violet-500/20 border border-transparent transition-all">
-                  <Download className="h-5 w-5 text-electric-violet-500" />
+                <Button variant="ghost" size="lg" className="w-full justify-start gap-3 h-14 hover:bg-slate-blue-500/5 hover:border-slate-blue-500/20 border border-transparent transition-all">
+                  <Download className="h-5 w-5 text-slate-blue-500" />
                   <div className="text-left">
                     <div className="font-medium">Export Data</div>
                     <div className="text-xs text-muted-foreground">Download performance reports</div>

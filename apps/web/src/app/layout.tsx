@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  themeColor: '#8B5CF6',
+  themeColor: '#6366F1',
 }
 
 export default function RootLayout({
@@ -44,21 +44,21 @@ export default function RootLayout({
               className="absolute inset-0 opacity-[0.02]"
               style={{
                 backgroundImage: `
-                  linear-gradient(rgba(139, 92, 246, 0.3) 1px, transparent 1px),
-                  linear-gradient(90deg, rgba(139, 92, 246, 0.3) 1px, transparent 1px)
+                  linear-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(99, 102, 241, 0.15) 1px, transparent 1px)
                 `,
                 backgroundSize: '50px 50px'
               }}
             />
             
             {/* Gradient orbs */}
-            <div className="absolute top-0 right-1/4 w-[800px] h-[800px] bg-gradient-radial from-primary/20 via-primary/5 to-transparent rounded-full blur-3xl animate-float" />
-            <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-gradient-radial from-accent/15 via-accent/5 to-transparent rounded-full blur-3xl animate-float-delayed" />
-            <div className="absolute top-1/2 left-1/2 w-[400px] h-[400px] bg-gradient-radial from-electric-violet-500/10 via-cyber-yellow-500/5 to-transparent rounded-full blur-3xl animate-pulse" />
+            <div className="absolute top-0 right-1/4 w-[800px] h-[800px] bg-gradient-radial from-slate-blue-500/12 via-slate-blue-500/3 to-transparent rounded-full blur-3xl animate-float" />
+            <div className="absolute bottom-0 left-1/4 w-[600px] h-[600px] bg-gradient-radial from-emerald-500/10 via-emerald-500/3 to-transparent rounded-full blur-3xl animate-float-delayed" />
+            <div className="absolute top-1/2 left-1/2 w-[400px] h-[400px] bg-gradient-radial from-slate-blue-400/8 via-amber-400/4 to-transparent rounded-full blur-3xl animate-pulse" />
             
             {/* Scanning line effect */}
             <div className="absolute inset-0">
-              <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-primary/50 to-transparent animate-pulse" />
+              <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-slate-blue-500/30 to-transparent animate-pulse" />
             </div>
           </div>
           

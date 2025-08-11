@@ -184,8 +184,8 @@ export default function HighlightsPage() {
                           ) : (
                             <Square className="h-4 w-4 text-muted-foreground" />
                           )}
-                          <Badge variant="outline" className={getHookTypeColor(moment.hook_type)}>
-                            {moment.hook_type}
+                          <Badge variant="outline" className={getHookTypeColor(moment.hook_type || 'insight')}>
+                            {moment.hook_type || 'insight'}
                           </Badge>
                         </div>
                         <div className="flex items-center gap-1">

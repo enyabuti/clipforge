@@ -3,34 +3,33 @@ import { Video, Moment, Clip, Client, Job, KPI } from './types'
 // Sample video data based on the provided YouTube link
 export const sampleVideo: Video = {
   id: '0Uu_VJeVVfo',
-  url: 'https://www.youtube.com/live/0Uu_VJeVVfo?si=FC9noD6vv5sw1vnJ',
-  title: 'Live Q&A: Breaking into Tech - Career Advice, Interview Tips & Salary Negotiation',
-  description: 'Join our live stream for career guidance! We\'ll cover breaking into tech, acing technical interviews, negotiating salaries, and building your professional network. Perfect for bootcamp grads, career changers, and junior developers looking to level up.',
-  thumbnail: '/api/placeholder/640/360',
-  duration: 3847, // ~1 hour 4 minutes
-  chapters: [
-    { title: 'Welcome & Introductions', start: 0 },
-    { title: 'Breaking into Tech Without a CS Degree', start: 245 },
-    { title: 'Building Your GitHub Portfolio', start: 567 },
-    { title: 'Technical Interview Strategies', start: 892 },
-    { title: 'Salary Negotiation Deep Dive', start: 1456 },
-    { title: 'Networking & Building Connections', start: 2134 },
-    { title: 'Remote Work Best Practices', start: 2789 },
-    { title: 'Q&A Session', start: 3234 },
-  ],
+  created_at: new Date('2024-12-15T19:00:00Z'),
+  updated_at: new Date('2024-12-15T19:05:00Z'),
+  source_url: 'https://www.youtube.com/live/0Uu_VJeVVfo?si=FC9noD6vv5sw1vnJ',
+  duration_s: 3847, // ~1 hour 4 minutes
   transcript: 'Live transcript would be extracted here...',
-  uploadedAt: new Date('2024-12-15T19:00:00Z'),
-  processedAt: new Date('2024-12-15T19:05:00Z'),
-  status: 'processed'
+  chapters: [
+    { title: 'Welcome & Introductions', id: 'ch_001', start_s: 0, end_s: 245 },
+    { title: 'Breaking into Tech Without a CS Degree', id: 'ch_002', start_s: 245, end_s: 567 },
+    { title: 'Building Your GitHub Portfolio', id: 'ch_003', start_s: 567, end_s: 892 },
+    { title: 'Technical Interview Strategies', id: 'ch_004', start_s: 892, end_s: 1456 },
+    { title: 'Salary Negotiation Deep Dive', id: 'ch_005', start_s: 1456, end_s: 2134 },
+    { title: 'Networking & Building Connections', id: 'ch_006', start_s: 2134, end_s: 2789 },
+    { title: 'Remote Work Best Practices', id: 'ch_007', start_s: 2789, end_s: 3234 },
+    { title: 'Q&A Session', id: 'ch_008', start_s: 3234, end_s: 3847 },
+  ],
+  transcript_confidence: 0.95
 }
 
 // High-value moments detected from the career advice stream
 export const sampleMoments: Moment[] = [
   {
     id: 'moment_001',
-    videoId: '0Uu_VJeVVfo',
+    created_at: new Date(),
+    updated_at: new Date(),
     start_s: 267,
     end_s: 312,
+    video_id: '0Uu_VJeVVfo',
     score: 0.94,
     reason: 'Viral opener about common misconception - perfect hook for career changers',
     title_options: [
@@ -39,220 +38,153 @@ export const sampleMoments: Moment[] = [
       'This Myth is Killing Your Tech Career Dreams'
     ],
     keywords: ['career change', 'no degree', 'tech jobs', 'bootcamp'],
-    hook_type: 'insight',
-    transcript: 'The biggest lie in tech is that you need a computer science degree. I personally hired over 200 developers, and some of my best hires came from bootcamps, self-taught backgrounds, even art majors who learned to code. What matters is your ability to solve problems and build things.',
-    confidence: 0.94,
-    engagement_prediction: 0.87,
-    createdAt: new Date(),
+    hook_type: 'insight'
   },
   {
     id: 'moment_002',
-    videoId: '0Uu_VJeVVfo',
+    created_at: new Date(),
+    updated_at: new Date(),
     start_s: 1478,
     end_s: 1523,
+    video_id: '0Uu_VJeVVfo',
     score: 0.91,
-    reason: 'Specific salary negotiation tactic with concrete numbers - highly actionable',
+    reason: 'Actionable salary negotiation tactic with specific numbers - high engagement',
     title_options: [
-      'How I Increased My Offer by $25K in One Email',
-      'The Salary Negotiation Script That Never Fails',
-      'Use This Line to Get a Higher Tech Salary'
+      'How I Got a $40K Salary Increase',
+      'The Magic Words That Doubled My Salary',
+      'Salary Negotiation Script That Always Works'
     ],
-    keywords: ['salary negotiation', '$25K', 'email script', 'offer'],
-    hook_type: 'story',
-    transcript: 'I once got a $25,000 increase just by saying: "I\'m very excited about this role, but the salary is below my target range of X to Y. Is there flexibility here?" The key is being specific about your range and asking for flexibility, not making demands.',
-    confidence: 0.91,
-    engagement_prediction: 0.93,
-    createdAt: new Date(),
+    keywords: ['salary negotiation', 'raise', 'compensation', 'promotion'],
+    hook_type: 'story'
   },
   {
     id: 'moment_003',
-    videoId: '0Uu_VJeVVfo',
+    created_at: new Date(),
+    updated_at: new Date(),
     start_s: 934,
-    end_s: 978,
+    end_s: 979,
+    video_id: '0Uu_VJeVVfo',
     score: 0.89,
-    reason: 'Technical interview insight that solves common fear - very relatable',
+    reason: 'Counterintuitive interview advice that challenges common wisdom',
     title_options: [
-      'The Interview Question That Scares Everyone',
-      'What to Say When You Don\'t Know the Answer',
-      'Turn Your Weakness into a Strength in Interviews'
+      'Why "Tell Me About Yourself" is a Trap',
+      'The Interview Question That Kills Most Candidates',
+      'How to Turn Your Weakness Into Your Strength'
     ],
-    keywords: ['technical interview', 'don\'t know', 'weakness', 'honesty'],
-    hook_type: 'insight',
-    transcript: 'When you don\'t know something in a technical interview, don\'t panic. Say: "I haven\'t worked with that specific technology, but here\'s how I would approach learning it, and here\'s a similar problem I solved." They\'re testing your problem-solving process, not just your knowledge.',
-    confidence: 0.89,
-    engagement_prediction: 0.85,
-    createdAt: new Date(),
+    keywords: ['interview tips', 'technical interviews', 'job search'],
+    hook_type: 'question'
   },
   {
     id: 'moment_004',
-    videoId: '0Uu_VJeVVfo',
+    created_at: new Date(),
+    updated_at: new Date(),
     start_s: 2156,
-    end_s: 2198,
+    end_s: 2201,
+    video_id: '0Uu_VJeVVfo',
     score: 0.87,
-    reason: 'Networking strategy that\'s counterintuitive and actionable',
+    reason: 'Practical networking advice with specific platforms and strategies',
     title_options: [
-      'Stop Networking the Wrong Way',
-      'Why Cold LinkedIn Messages Don\'t Work',
-      'The Networking Approach That Actually Gets Replies'
+      'How to Network When You\'re an Introvert',
+      'The LinkedIn Message That Gets Responses',
+      'Building Your Tech Network From Zero'
     ],
-    keywords: ['networking', 'linkedin', 'cold messages', 'strategy'],
-    hook_type: 'insight',
-    transcript: 'Stop sending cold "I\'d love to pick your brain" messages. Instead, share something valuable first. Comment thoughtfully on their posts, share their content, or send them an article they\'d find interesting. Build a relationship before asking for anything.',
-    confidence: 0.87,
-    engagement_prediction: 0.82,
-    createdAt: new Date(),
+    keywords: ['networking', 'linkedin', 'introvert', 'connections'],
+    hook_type: 'story'
   },
   {
     id: 'moment_005',
-    videoId: '0Uu_VJeVVfo',
-    start_s: 2834,
-    end_s: 2876,
+    created_at: new Date(),
+    updated_at: new Date(),
+    start_s: 3267,
+    end_s: 3312,
+    video_id: '0Uu_VJeVVfo',
     score: 0.85,
-    reason: 'Remote work productivity tip with specific actionable advice',
+    reason: 'Motivational closer about overcoming impostor syndrome',
     title_options: [
-      'The Remote Work Habit That Changed Everything',
-      'Why Your Home Office is Killing Your Productivity',
-      'The 5-Minute Rule for Remote Workers'
+      'You Belong in Tech (Even If You Don\'t Feel Like It)',
+      'Beating Impostor Syndrome as a New Developer',
+      'The Mindset Shift That Changed My Career'
     ],
-    keywords: ['remote work', 'productivity', 'home office', '5-minute rule'],
-    hook_type: 'insight',
-    transcript: 'Here\'s the remote work habit that transformed my productivity: the 5-minute context switch rule. Whenever you finish a task, take 5 minutes to write down what you just did and what comes next. Your future self will thank you when you return from that Slack rabbit hole.',
-    confidence: 0.85,
-    engagement_prediction: 0.79,
-    createdAt: new Date(),
+    keywords: ['impostor syndrome', 'confidence', 'mindset', 'career'],
+    hook_type: 'insight'
   }
 ]
 
-// Generated clips from the moments
+// Sample clips generated from the moments
 export const sampleClips: Clip[] = [
   {
     id: 'clip_001',
-    momentId: 'moment_001',
-    videoId: '0Uu_VJeVVfo',
-    title: 'The Biggest Lie About Breaking into Tech',
-    format: '9:16',
-    length: 45,
-    fileUrl: '/clips/biggest-lie-tech-9x16.mp4',
-    thumbnailUrl: '/thumbnails/biggest-lie-tech-thumb.jpg',
-    captions: {
-      srt: '/captions/biggest-lie-tech.srt',
-      vtt: '/captions/biggest-lie-tech.vtt'
+    created_at: new Date(),
+    updated_at: new Date(),
+    moment_id: 'moment_001',
+    aspect: '9:16' as const,
+    srt: 'Generated captions for the clip...',
+    qc: {
+      speech_pct: 0.92,
+      face_ok: true,
+      profanity_detected: false,
+      reframe_confidence: 0.88
     },
-    status: 'completed',
-    score: 0.94,
-    createdAt: new Date('2024-12-15T20:15:00Z'),
-    renderedAt: new Date('2024-12-15T20:18:00Z'),
-    metadata: {
-      renderTime: '3m 12s',
-      fileSize: '45MB',
-      views: 12400,
-      engagement_rate: 0.087,
-    }
+    render_status: 'completed' as const,
+    mp4_url: '/api/placeholder/video/clip_001.mp4'
   },
   {
     id: 'clip_002',
-    momentId: 'moment_002',
-    videoId: '0Uu_VJeVVfo',
-    title: 'How I Increased My Offer by $25K in One Email',
-    format: '9:16',
-    length: 45,
-    fileUrl: '/clips/salary-negotiation-9x16.mp4',
-    thumbnailUrl: '/thumbnails/salary-negotiation-thumb.jpg',
-    captions: {
-      srt: '/captions/salary-negotiation.srt',
-      vtt: '/captions/salary-negotiation.vtt'
+    created_at: new Date(),
+    updated_at: new Date(),
+    moment_id: 'moment_002',
+    aspect: '16:9' as const,
+    srt: 'Generated captions for salary negotiation clip...',
+    qc: {
+      speech_pct: 0.95,
+      face_ok: true,
+      profanity_detected: false,
+      reframe_confidence: 0.91
     },
-    status: 'completed',
-    score: 0.91,
-    createdAt: new Date('2024-12-15T20:20:00Z'),
-    renderedAt: new Date('2024-12-15T20:23:00Z'),
-    metadata: {
-      renderTime: '3m 45s',
-      fileSize: '47MB',
-      views: 8900,
-      engagement_rate: 0.093,
-    }
+    render_status: 'completed' as const
   }
 ]
 
-// Sample client/creator data
+// Sample client data
 export const sampleClient: Client = {
   id: 'client_001',
   name: 'TechCareer Coach',
-  email: 'coach@techcareer.com',
-  avatar: '/avatars/tech-coach.jpg',
-  brandKit: {
-    primaryColor: '#3B82F6',
-    secondaryColor: '#1D4ED8',
-    accentColor: '#F59E0B',
-    logoUrl: '/brand/tech-coach-logo.png',
-    fonts: {
-      heading: 'Inter Bold',
-      body: 'Inter Regular'
-    }
-  },
-  subscription: 'pro',
-  createdAt: new Date('2024-11-01'),
-  settings: {
-    autoApprove: false,
-    defaultFormats: ['9:16', '1:1'],
-    notificationPreferences: {
-      email: true,
-      push: true,
-      slack: false
-    }
-  }
+  brand_kit_id: 'brand_001',
+  contacts: ['coach@techcareer.com', 'assistant@techcareer.com'],
+  created_at: new Date('2024-01-15'),
+  updated_at: new Date()
 }
 
-// Sample job/workflow data
+// Sample processing jobs
 export const sampleJobs: Job[] = [
   {
     id: 'job_001',
-    videoId: '0Uu_VJeVVfo',
-    clientId: 'client_001',
-    type: 'full_workflow',
-    status: 'completed',
-    progress: 100,
-    createdAt: new Date('2024-12-15T19:05:00Z'),
-    completedAt: new Date('2024-12-15T20:45:00Z'),
-    steps: [
-      { name: 'Upload & Extract', status: 'completed', progress: 100 },
-      { name: 'AI Analysis', status: 'completed', progress: 100 },
-      { name: 'Clip Generation', status: 'completed', progress: 100 },
-      { name: 'Review & Approval', status: 'completed', progress: 100 }
-    ],
-    settings: {
-      targetFormats: ['9:16'],
-      clipLength: 45,
-      minScore: 0.8,
-      maxClips: 5
-    },
-    results: {
-      clipsGenerated: 5,
-      approvedClips: 5,
-      totalViews: 34200,
-      avgEngagement: 0.089
+    created_at: new Date('2024-12-15T19:05:00Z'),
+    updated_at: new Date('2024-12-15T19:07:00Z'),
+    status: 'completed' as const,
+    brand_kit_id: 'brand_001',
+    video_id: '0Uu_VJeVVfo',
+    client_id: 'client_001',
+    metrics: {
+      clips_per_hour: 12.5,
+      fail_rate: 0.05,
+      avg_render_ms: 45000,
+      first_pass_accept_pct: 0.91
     }
   }
 ]
 
-// Sample KPIs
+// Sample KPI data
 export const sampleKPIs: KPI[] = [
   {
-    id: 'kpi_001',
-    clientId: 'client_001',
-    date: new Date('2024-12-15'),
-    clipsGenerated: 5,
-    totalWatchTime: 2847, // seconds
-    avgAiAccuracy: 0.91,
-    totalViews: 34200,
-    engagementRate: 0.089,
-    conversionRate: 0.034,
-    revenue: 1250.00
+    clips_today: 12,
+    avg_watch_time_s: 18.4,
+    on_time_sla_pct: 0.94,
+    render_queue_count: 3
   }
 ]
 
-// Export all sample data
+// Export aggregated sample data for easy use
 export const sampleData = {
   video: sampleVideo,
   moments: sampleMoments,

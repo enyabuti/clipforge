@@ -40,7 +40,7 @@ export default function Navigation() {
       {/* Desktop Sidebar */}
       <nav className="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 lg:border-r lg:border-border/50 lg:bg-card/30 lg:backdrop-blur-xl">
         <div className="flex h-16 items-center gap-x-3 px-6 border-b border-border/50">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary via-primary to-accent shadow-lg">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-blue-500 via-slate-blue-600 to-emerald-500 shadow-lg">
             <Sparkles className="h-6 w-6 text-white" />
           </div>
           <div>
@@ -63,19 +63,19 @@ export default function Navigation() {
                       className={cn(
                         'group flex gap-x-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
                         isActive
-                          ? 'bg-primary/10 text-primary shadow-lg border border-primary/20'
+                          ? 'bg-slate-blue-500/10 text-slate-blue-600 shadow-lg border border-slate-blue-500/20'
                           : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
                       )}
                     >
                       <item.icon
                         className={cn(
                           'h-5 w-5 shrink-0 transition-colors',
-                          isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground'
+                          isActive ? 'text-slate-blue-600' : 'text-muted-foreground group-hover:text-foreground'
                         )}
                       />
                       {item.name}
                       {isActive && (
-                        <div className="ml-auto h-2 w-2 rounded-full bg-primary shadow-glow animate-pulse-glow" />
+                        <div className="ml-auto h-2 w-2 rounded-full bg-slate-blue-500 shadow-glow animate-pulse-glow" />
                       )}
                     </Link>
                   </li>

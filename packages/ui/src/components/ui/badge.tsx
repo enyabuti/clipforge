@@ -17,11 +17,11 @@ const badgeVariants = cva(
           'border-transparent bg-red-500 text-white shadow hover:bg-red-500/80',
         outline: 'text-foreground',
         success:
-          'border-transparent bg-green-500 text-white shadow hover:bg-green-500/80',
+          'border-transparent bg-emerald-500 text-white shadow hover:bg-emerald-500/80',
         warning:
-          'border-transparent bg-yellow-500 text-black shadow hover:bg-yellow-500/80',
+          'border-transparent bg-amber-500 text-white shadow hover:bg-amber-500/80',
         info:
-          'border-transparent bg-blue-500 text-white shadow hover:bg-blue-500/80',
+          'border-transparent bg-slate-blue-500 text-white shadow hover:bg-slate-blue-500/80',
         pill:
           'border-transparent bg-muted text-muted-foreground hover:bg-muted/80 rounded-full',
         glow:
