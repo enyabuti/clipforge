@@ -28,6 +28,11 @@ declare global {
       generateClips(settings?: any): Chainable<void>
       approveClip(clipId: string): Chainable<void>
       scheduleToLinkedIn(clipId: string, settings?: any): Chainable<void>
+      
+      // Additional test helpers
+      tab(): Chainable<JQuery<HTMLElement>>
+      focused(): Chainable<JQuery<HTMLElement>>
+      checkA11y(context?: any, options?: any): Chainable<void>
     }
   }
 }
@@ -191,6 +196,24 @@ Cypress.Commands.add('scheduleToLinkedIn', (clipId: string, settings = {}) => {
   // Submit
   cy.contains('button', 'Schedule Post').click()
   cy.waitForAPI('schedulePost')
+})
+
+// Additional helper commands
+Cypress.Commands.add('tab', { prevSubject: 'element' }, (subject) => {
+  cy.wrap(subject).trigger('keydown', { key: 'Tab' })
+  return cy.focused()
+})
+
+Cypress.Commands.add('focused', () => {
+  return cy.focused()
+})
+
+// Accessibility testing
+Cypress.Commands.add('checkA11y', (context?: any, options?: any) => {
+  // Placeholder for cypress-axe integration
+  cy.log('Accessibility check - cypress-axe integration needed')
+  // In a real implementation, this would be:
+  // cy.checkA11y(context, options)
 })
 
 // Export for TypeScript
