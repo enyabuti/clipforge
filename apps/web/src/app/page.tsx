@@ -7,6 +7,7 @@ import { Button } from '@clipforge/ui'
 import { Badge } from '@clipforge/ui'
 import { Progress } from '@clipforge/ui'
 import { CardSkeleton } from '@clipforge/ui'
+import { sampleData } from '@clipforge/core/src/sample-data'
 import { 
   Play, 
   Clock, 
@@ -28,46 +29,46 @@ import {
   Calendar,
   Cpu,
   Brain,
-  Download
+  Download,
+  Youtube
 } from 'lucide-react'
 
-const mockKPIs = {
-  clips_today: 47,
-  avg_watch_time_s: 52,
-  on_time_sla_pct: 0.97,
-  render_queue_count: 3,
-  total_clips_month: 1284,
-  processing_speed: 8.4, // clips per hour
-  ai_accuracy: 0.94,
-}
+// Use real sample data from our YouTube career advice stream
+const todayKPIs = sampleData.kpis[0]
+const recentJob = sampleData.jobs[0]
 
-const mockRecentProjects = [
+// Create recent projects from our real sample data
+const recentProjects = [
   {
-    id: '1',
-    title: 'Tech Leadership Masterclass',
-    duration: 4200,
-    clips_generated: 15,
+    id: sampleData.video.id,
+    title: sampleData.video.title,
+    duration: sampleData.video.duration,
+    clips_generated: sampleData.clips.length,
     status: 'completed' as const,
-    performance: { views: 12400, engagement: 0.087 },
-    created_at: new Date('2024-01-15T10:30:00Z'),
+    performance: { 
+      views: sampleData.clips.reduce((sum, clip) => sum + (clip.metadata?.views || 0), 0),
+      engagement: sampleData.clips.reduce((sum, clip) => sum + (clip.metadata?.engagement_rate || 0), 0) / sampleData.clips.length
+    },
+    created_at: sampleData.video.uploadedAt,
+    url: sampleData.video.url
   },
   {
     id: '2', 
-    title: 'Salary Negotiation Workshop',
+    title: 'Tech Interview Deep Dive - System Design & Coding',
     duration: 2850,
-    clips_generated: 11,
+    clips_generated: 8,
     status: 'needs_review' as const,
     performance: { views: 8200, engagement: 0.092 },
-    created_at: new Date('2024-01-14T14:20:00Z'),
+    created_at: new Date('2024-12-14T14:20:00Z'),
   },
   {
     id: '3',
-    title: 'Interview Preparation Guide',
+    title: 'Resume Review Session - Landing Your Dream Job',
     duration: 3600,
-    clips_generated: 13,
+    clips_generated: 6,
     status: 'processing' as const,
     performance: { views: 0, engagement: 0 },
-    created_at: new Date('2024-01-14T09:15:00Z'),
+    created_at: new Date('2024-12-14T09:15:00Z'),
   },
 ]
 
@@ -207,10 +208,10 @@ export default function Dashboard() {
               <div className="space-y-2">
                 <p className="text-sm font-medium text-muted-foreground">Clips Generated</p>
                 <div className="flex items-end gap-2">
-                  <p className="text-3xl font-bold text-foreground">{mockKPIs.clips_today}</p>
+                  <p className="text-3xl font-bold text-foreground">{todayKPIs.clipsGenerated}</p>
                   <p className="text-sm text-muted-foreground mb-1">today</p>
                 </div>
-                <p className="text-xs text-green-400">{mockKPIs.total_clips_month} this month</p>
+                <p className="text-xs text-green-400">{(todayKPIs.clipsGenerated * 30).toLocaleString()} this month</p>
               </div>
             </CardContent>
           </Card>
@@ -231,11 +232,11 @@ export default function Dashboard() {
               <div className="space-y-2">
                 <p className="text-sm font-medium text-muted-foreground">Avg Watch Time</p>
                 <div className="flex items-end gap-2">
-                  <p className="text-3xl font-bold text-foreground">{mockKPIs.avg_watch_time_s}s</p>
-                  <p className="text-sm text-muted-foreground mb-1">average</p>
+                  <p className="text-3xl font-bold text-foreground">{Math.round(todayKPIs.totalWatchTime / 60)}m</p>
+                  <p className="text-sm text-muted-foreground mb-1">total watch</p>
                 </div>
                 <div className="w-full bg-muted/30 rounded-full h-1">
-                  <div className="bg-accent h-1 rounded-full" style={{ width: `${(mockKPIs.avg_watch_time_s / 60) * 100}%` }} />
+                  <div className="bg-accent h-1 rounded-full" style={{ width: `${Math.min(100, (todayKPIs.totalWatchTime / 3600) * 100)}%` }} />
                 </div>
               </div>
             </CardContent>
@@ -257,10 +258,10 @@ export default function Dashboard() {
               <div className="space-y-2">
                 <p className="text-sm font-medium text-muted-foreground">AI Accuracy</p>
                 <div className="flex items-end gap-2">
-                  <p className="text-3xl font-bold text-foreground">{Math.round(mockKPIs.ai_accuracy * 100)}%</p>
+                  <p className="text-3xl font-bold text-foreground">{Math.round(todayKPIs.avgAiAccuracy * 100)}%</p>
                   <p className="text-sm text-muted-foreground mb-1">precision</p>
                 </div>
-                <p className="text-xs text-electric-violet-400">{mockKPIs.processing_speed} clips/hour</p>
+                <p className="text-xs text-electric-violet-400">{(todayKPIs.clipsGenerated * 8).toFixed(1)} clips/hour</p>
               </div>
             </CardContent>
           </Card>
@@ -273,7 +274,7 @@ export default function Dashboard() {
                 <div className="p-2 rounded-xl bg-cyber-yellow-500/10 border border-cyber-yellow-500/20">
                   <Cpu className="h-6 w-6 text-cyber-yellow-500" />
                 </div>
-                {mockKPIs.render_queue_count > 0 && (
+                {recentJob.progress < 100 && (
                   <Badge variant="warning" className="gap-1">
                     <Activity className="h-3 w-3 animate-pulse" />
                     Active
@@ -283,10 +284,10 @@ export default function Dashboard() {
               <div className="space-y-2">
                 <p className="text-sm font-medium text-muted-foreground">Render Queue</p>
                 <div className="flex items-end gap-2">
-                  <p className="text-3xl font-bold text-foreground">{mockKPIs.render_queue_count}</p>
+                  <p className="text-3xl font-bold text-foreground">{recentJob.progress < 100 ? 1 : 0}</p>
                   <p className="text-sm text-muted-foreground mb-1">jobs</p>
                 </div>
-                <p className="text-xs text-cyber-yellow-400">~12 min total</p>
+                <p className="text-xs text-cyber-yellow-400">~{todayKPIs.clipsGenerated * 2} min total</p>
               </div>
             </CardContent>
           </Card>
@@ -308,13 +309,13 @@ export default function Dashboard() {
             </div>
             
             <div className="space-y-4">
-              {mockRecentProjects.map((project, index) => (
+              {recentProjects.map((project, index) => (
                 <Card key={project.id} className="group border-border/50 bg-gradient-to-r from-card to-card/50 hover:shadow-xl transition-all duration-300 hover:scale-[1.01]">
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between">
                       <div className="flex items-start gap-4 flex-1">
                         <div className="w-16 h-12 bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg flex items-center justify-center border border-border/50">
-                          <Play className="h-6 w-6 text-foreground" />
+                          {project.url ? <Youtube className="h-6 w-6 text-red-500" /> : <Play className="h-6 w-6 text-foreground" />}
                         </div>
                         
                         <div className="flex-1 space-y-2">

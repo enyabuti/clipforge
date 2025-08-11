@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@clipforge/ui'
 import { Button } from '@clipforge/ui'
 import { Badge } from '@clipforge/ui'
 import { Waveform, KaraokeTranscript } from '@clipforge/ui'
+import { sampleData } from '@clipforge/core/src/sample-data'
 import { 
   Play, 
   Pause,
@@ -32,50 +33,8 @@ interface Moment {
   hook_type: 'insight' | 'punchline' | 'question' | 'story'
 }
 
-const mockMoments: Moment[] = [
-  {
-    id: '1',
-    start_s: 145,
-    end_s: 189,
-    score: 0.92,
-    reason: 'High-impact opener about salary negotiation myths',
-    title_options: [
-      'The #1 Salary Negotiation Myth Costing You Money',
-      'Why Most People Fail at Salary Negotiation',
-      'The Salary Mistake Everyone Makes'
-    ],
-    keywords: ['salary', 'negotiation', 'mistake', 'money'],
-    hook_type: 'insight'
-  },
-  {
-    id: '2', 
-    start_s: 456,
-    end_s: 498,
-    score: 0.87,
-    reason: 'Story about successful negotiation with specific numbers',
-    title_options: [
-      'How I Increased My Salary by $30K in One Call',
-      'The Negotiation That Changed My Career',
-      'From $80K to $110K: My Negotiation Story'
-    ],
-    keywords: ['salary', 'increase', '$30K', 'success'],
-    hook_type: 'story'
-  },
-  {
-    id: '3',
-    start_s: 789,
-    end_s: 834,
-    score: 0.83,
-    reason: 'Question hook about career advancement',
-    title_options: [
-      'Are You Undervaluing Yourself?',
-      'What\'s Your Time Really Worth?',
-      'Is Your Salary Holding Back Your Career?'
-    ],
-    keywords: ['undervaluing', 'worth', 'career'],
-    hook_type: 'question'
-  },
-]
+// Use real moments from our YouTube career advice stream
+const detectedMoments = sampleData.moments
 
 export default function HighlightsPage() {
   const [selectedMoments, setSelectedMoments] = useState<Set<string>>(new Set())
@@ -85,7 +44,7 @@ export default function HighlightsPage() {
   const [filterScore, setFilterScore] = useState(0.7)
 
   const filteredMoments = useMemo(() => {
-    return mockMoments.filter(moment => moment.score >= filterScore)
+    return detectedMoments.filter(moment => moment.score >= filterScore)
   }, [filterScore])
 
   const toggleMomentSelection = (momentId: string) => {

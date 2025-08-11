@@ -1,8 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    appDir: true,
-  },
   transpilePackages: ['@clipforge/ui', '@clipforge/core', '@clipforge/mcp-clients'],
   images: {
     remotePatterns: [
